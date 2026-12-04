@@ -1,5 +1,5 @@
         {
-            "name": "&&MTB_COMBINE_SIGN_&&IDX&&_CONFIG_NAME&& Launch PSoC4 CM0 (JLink)",
+            "name": "Launch PSoC4 CM0 (JLink)",
             "type": "cortex-debug",
             "request": "launch",
             "cwd": "${workspaceFolder}",

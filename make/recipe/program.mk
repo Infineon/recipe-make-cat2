@@ -28,6 +28,7 @@ ifeq ($(WHICHFILE),true)
 $(info Processing $(lastword $(MAKEFILE_LIST)))
 endif
 
+_MTB_RECIPE__ADVANCED_PROGRAM_SUPPORTS_JLINK:=true
 include $(MTB_TOOLS__RECIPE_DIR)/make/recipe/program_common.mk
 
 ifeq ($(_MTB_RECIPE__PROGRAM_INTERFACE_SUBDIR), JLink)
@@ -68,3 +69,7 @@ _MTB_RECIPE__OPENOCD_DEBUG_ARGS=$(_MTB_RECIPE__OPENOCD_SCRIPTS) -c \
 
 _MTB_RECIPE__JLINK_DEVICE_CFG_PROGRAM=$(DEVICE)
 _MTB_RECIPE__JLINK_DEBUG_ARGS=-if $(_MTB_RECIPE__PROBE_INTERFACE) $(_MTB_RECIPE__JLINK_PROBE_SERIAL) -device $(DEVICE) -endian little -speed auto -port 2334 -swoport 2335 -telnetport 2336 -vd -ir -localhostonly 1 -singlerun -strict -timeout 0 -nogui
+
+# Advanced Programming extra arguments
+# This recipe has no J-Link device alias, so _MTB_RECIPE__ADVANCED_PROGRAM_MPN
+# keeps its $(DEVICE) default for both KitProg3 and J-Link.
